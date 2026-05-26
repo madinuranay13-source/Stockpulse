@@ -5,6 +5,8 @@ import plotly.graph_objects as go
 import plotly.express as px
 from datetime import datetime, timedelta
 import time
+import html
+import streamlit.components.v1 as components
 
 # ─── Page Configuration ───────────────────────────────────────────────────────
 st.set_page_config(
@@ -519,7 +521,7 @@ if stock_rows:
         <tr>
             <td style="color:#3d4f6e;font-size:0.75rem;">{rank}</td>
             <td><span class="ticker-badge">{row['ticker']}</span></td>
-            <td style="color:#9aa5c0;font-size:0.85rem;">{str(row['name'])[:28]}</td>
+           <td style="color:#9aa5c0;font-size:0.85rem;">{html.escape(str(row['name'])[:28])}</td>                 
             <td style="font-family:'Space Mono',monospace;font-weight:700;color:{price_color};">${row['price']:.2f}</td>
             <td class="{cls}">{sign} ${abs(chg):.2f}</td>
             <td class="{cls}">{sign} {abs(pct):.2f}%</td>
@@ -535,7 +537,7 @@ if stock_rows:
         """
 
     table_html += "</tbody></table></div>"
-    st.markdown(table_html, unsafe_allow_html=True)
+    components.html(table_html, height=1200, scrolling=True)
 
 # ─── Stock Detail Chart ────────────────────────────────────────────────────────
 st.markdown('<div class="section-header">📉 Stock Detail Chart</div>', unsafe_allow_html=True)
